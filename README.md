@@ -2,8 +2,16 @@
 
 在 Mac 上通过 Magpie 调用 STEPX Neo 手机里的原生 Amoo。一个实测场景是从电脑询问手机电量，Amoo 在真机读取电量后，把答案沿原路返回。
 
-```text
-桌面客户端 → Magpie → Amoo Gateway → 已授权的 ADB 连接 → STEPX Neo / Amoo
+```mermaid
+flowchart LR
+    subgraph Desktop["电脑"]
+        Client["桌面客户端"] <-->|OpenAI 兼容请求| Magpie["Magpie"]
+        Magpie <-->|自定义供应商| Gateway["Amoo Gateway"]
+    end
+    subgraph Phone["STEPX Neo"]
+        Amoo["原生 Amoo"] <-->|手机能力调用| Battery["读取电量"]
+    end
+    Gateway <-->|已授权的 ADB 连接| Amoo
 ```
 
 ## 我们怎么做到的
