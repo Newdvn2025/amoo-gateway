@@ -1,5 +1,7 @@
 # Amoo Gateway
 
+![Amoo Gateway · STEPX Neo × Magpie](assets/amoo-gateway-banner.jpg)
+
 在 Mac 上通过 Magpie 调用 STEPX Neo 手机里的原生 Amoo。一个实测场景是从电脑询问手机电量，Amoo 在真机读取电量后，把答案沿原路返回。
 
 ```mermaid
